@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Project specific
+*.jpg
+*.jpeg
+*.png
+*.h264
+*.mp4
+*.avi
+frames/
+timelapse/
+test_*.jpg
+image*.jpg
+video*.h264
+video*.mp4
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+

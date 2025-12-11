@@ -1,0 +1,26 @@
+name: rasprobot-zero
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - pillow
+  - pip:
+    # GPIO Libraries
+    - RPi.GPIO>=0.7.1
+    - gpiozero>=1.6.2
+    - pigpio>=1.78
+    # I2C Communication
+    - smbus2>=0.4.3
+    # SPI Communication
+    - spidev>=3.6
+    # UART/Serial Communication
+    - pyserial>=3.5
+    # Camera
+    - picamera2>=0.3.12
+    # Network streaming (optional)
+    - flask>=2.3.0
+    - opencv-python>=4.8.0
+
