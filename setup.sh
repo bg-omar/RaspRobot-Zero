@@ -1,6 +1,6 @@
 #!/bin/bash
 # Setup script for RaspRobot-Zero project
-# Run this script on your Raspberry Pi Zero W2 with Ubuntu Lite Server
+# Run this script on your Raspberry Pi Zero W2 with Raspberry Pi OS or Ubuntu
 
 echo "=========================================="
 echo "RaspRobot-Zero Setup Script"

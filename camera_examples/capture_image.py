@@ -159,10 +159,15 @@ if __name__ == "__main__":
             list_camera_info()
         elif command == "custom":
             filename = sys.argv[2] if len(sys.argv) > 2 else "image.jpg"
-            brightness = int(sys.argv[3]) if len(sys.argv) > 3 else 0
-            contrast = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
-            saturation = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
-            capture_with_settings(filename, brightness=brightness, contrast=contrast, saturation=saturation)
+            try:
+                brightness = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+                contrast = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
+                saturation = float(sys.argv[5]) if len(sys.argv) > 5 else 1.0
+                capture_with_settings(filename, brightness=brightness, contrast=contrast, saturation=saturation)
+            except (ValueError, IndexError) as e:
+                print(f"Error parsing arguments: {e}")
+                print("Usage: python3 capture_image.py custom [filename] [brightness] [contrast] [saturation]")
+                print("Example: python3 capture_image.py custom test.jpg 10 1.5 1.2")
         else:
             print("Unknown command")
     else:

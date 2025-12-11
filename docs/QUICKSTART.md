@@ -2,7 +2,9 @@
 
 ## Prerequisites
 
-- Raspberry Pi Zero W2 with Ubuntu Lite Server installed
+- Raspberry Pi Zero W2 with **Raspberry Pi OS Lite (64-bit)** or Ubuntu Lite Server
+  - **Recommended:** Raspberry Pi OS Lite for better GPIO/camera support
+  - See `OS_SELECTION_GUIDE.md` for OS selection help
 - Raspberry Pi Camera Module connected
 - Internet connection for package installation
 

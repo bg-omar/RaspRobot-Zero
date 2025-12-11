@@ -1,15 +1,26 @@
 # RaspRobot-Zero Setup Guide
 
-Complete setup guide for Raspberry Pi Zero W2 with Ubuntu Lite Server for GPIO control and camera integration.
+Complete setup guide for Raspberry Pi Zero W2 for GPIO control and camera integration.
 
 ## Hardware Requirements
 
 - Raspberry Pi Zero W2
-- Ubuntu Lite Server (installed)
+- Raspberry Pi OS (Lite recommended) or Ubuntu Lite Server
 - Raspberry Pi Camera Module (v1 or v2)
-- MicroSD Card (8GB+)
+- MicroSD Card (8GB+, 16GB+ recommended)
 - Power supply (5V, 2.5A recommended)
 - GPIO modules (Arduino-compatible sensors/actuators)
+
+## Operating System
+
+**Recommended: Raspberry Pi OS Lite (64-bit)**
+- Better GPIO and camera support
+- Native Raspberry Pi optimizations
+- See `OS_SELECTION_GUIDE.md` for details
+
+**Alternative: Ubuntu Lite Server**
+- Works but may require additional setup
+- See Ubuntu-specific notes in this guide
 
 ## Initial Setup
 
@@ -58,20 +69,36 @@ sudo usermod -a -G gpio,dialout $USER
 
 ### 1. Enable GPIO and Camera Interfaces
 
-On your Raspberry Pi, run:
-
+**On Raspberry Pi OS:**
 ```bash
-# Enable I2C, SPI, and Camera interfaces
-sudo apt update
-sudo apt upgrade -y
+# Update system
+sudo apt update && sudo apt upgrade -y
+
+# Enable interfaces using raspi-config (RECOMMENDED)
+sudo raspi-config
+# Navigate to: Interface Options
+# Enable: I2C, SPI, Camera, Serial Port
+
+# Or enable manually
+sudo modprobe i2c-dev
+sudo modprobe spi-dev
+echo "i2c-dev" | sudo tee -a /etc/modules
+echo "spi-dev" | sudo tee -a /etc/modules
+```
+
+**On Ubuntu:**
+```bash
+# Update system
+sudo apt update && sudo apt upgrade -y
 
 # Install required packages
 sudo apt install -y python3-pip python3-dev python3-venv git build-essential
 
-# Enable interfaces (if using raspi-config)
-sudo raspi-config
-# Navigate to: Interface Options
-# Enable: I2C, SPI, Camera, Serial Port
+# Enable interfaces manually (raspi-config not available)
+sudo modprobe i2c-dev
+sudo modprobe spi-dev
+echo "i2c-dev" | sudo tee -a /etc/modules
+echo "spi-dev" | sudo tee -a /etc/modules
 ```
 
 ### 2. Install Python GPIO Libraries
